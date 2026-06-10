@@ -1,23 +1,55 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import Homepage from './components/Homepage/Homepage.jsx';
+import ContactPage from './components/ContactPage/ContactPage.jsx';
+import SuccessPage from './components/SuccessPage/SuccessPage.jsx';
 
 function App() {
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+  const [submissionsList, setSubmissionsList] = useState([]);
+
+  const handleOpenContact = () => {
+    setIsContactOpen(true);
+  };
+
+  const handleCloseContact = () => {
+    setIsContactOpen(false);
+  };
+
+  const handleCloseSuccess = () => {
+    setIsSuccessOpen(false);
+  };
+
+  const handleFormSubmit = (newSubmission) => {
+    setSubmissionsList((prevList) => {
+      const updatedList = [...prevList, newSubmission];
+      console.log('Updated Submissions Array:', updatedList);
+      return updatedList;
+    });
+
+    // Close contact modal
+    setIsContactOpen(false);
+
+    // Wait slightly for a smooth transition, then show success modal
+    setTimeout(() => {
+      setIsSuccessOpen(true);
+    }, 300);
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Homepage onOpenContact={handleOpenContact} />
+      
+      <ContactPage 
+        isOpen={isContactOpen} 
+        onClose={handleCloseContact} 
+        onSubmit={handleFormSubmit}
+      />
+
+      <SuccessPage 
+        isOpen={isSuccessOpen} 
+        onClose={handleCloseSuccess}
+      />
     </div>
   );
 }

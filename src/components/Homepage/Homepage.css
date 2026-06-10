@@ -1,0 +1,108 @@
+/* Homepage Container */
+.homepage {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Part */
+.homepage header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.homepage .logo {
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--primary-color);
+}
+
+.homepage .logo span {
+    color: var(--accent-color);
+}
+
+.homepage nav {
+    display: flex;
+    gap: 20px;
+}
+
+.homepage nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: var(--transition-smooth);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: auto;
+}
+
+.homepage nav a:hover {
+    color: var(--accent-color);
+}
+
+/* Simple Mainpage Contents */
+.homepage .main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.homepage .welcome-msg {
+    font-size: 18px;
+    color: var(--accent-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.homepage .company-name {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 16px;
+}
+
+.homepage .main-content p {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Trigger Button */
+.homepage .open-modal-btn {
+    background-color: var(--accent-color);
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 12px rgba(255, 140, 66, 0.2);
+}
+
+.homepage .open-modal-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(255, 140, 66, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .homepage .company-name {
+        font-size: 36px;
+    }
+}
